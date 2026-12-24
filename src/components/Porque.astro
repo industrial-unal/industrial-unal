@@ -1,0 +1,29 @@
+---
+// Por qué escogerla. Las cifras son las del brochure de acreditación del programa; la ficha, la de la Facultad.
+import Foto from './Foto.astro';
+import { SITIO } from '../data/sitio.js';
+const { programa: p } = SITIO;
+const RAZONES = [
+  ['Ves el sistema completo', 'No arreglas una máquina ni un cargo por separado: aprendes cómo se conectan las personas, los procesos, el dinero y la información.'],
+  ['La armas a tu medida', 'Tienes 35 créditos de libre elección y optativas para profundizar en software, estadística, economía, finanzas, producción, investigación de operaciones o mercado de valores.'],
+];
+const PARA_TI = ['Te interesan las áreas productivas y trabajar con personas, tecnología e información.', 'Te va bien con las matemáticas y las ciencias.', 'Analizas antes de decidir y sabes explicar tu decisión.', 'Quieres seguir aprendiendo después de graduarte.'];
+const FICHA = [['Título', p.titulo], ['Duración', `${p.semestres} semestres`], ['Créditos', p.creditos], ['Modalidad', 'Presencial y diurna'], ['Código SIA', p.codigoSia], ['SNIES', p.snies], ['Se ofrece desde', p.creacion]];
+---
+<section class="sec porque" id="porque">
+  <div class="ancho porque__in">
+    <figure class="porque__f"><Foto nombre="auditorio" /></figure>
+    <div>
+      <h2 class="h" data-rv>Por qué escogerla</h2>
+      {RAZONES.map(([titulo, texto]) => <div class="razon"><h3>{titulo}</h3><p>{texto}</p></div>)}
+      <div class="razon">
+        <h3>Trayectoria que se puede contar</h3>
+        <dl class="cifras"><div><dt>graduados entre 1971 y 2023</dt><dd>2782</dd></div><div><dt>trabajaba al cierre de 2023</dt><dd>81 %</dd></div></dl>
+        <p class="porque__fuente">Fuente: brochure de acreditación del programa.</p>
+      </div>
+      <div class="razon"><h3>¿Es para ti?</h3><ul class="puntos">{PARA_TI.map((t) => <li>{t}</li>)}</ul></div>
+      <dl class="datos">{FICHA.map(([que, valor]) => <div><dt>{que}</dt><dd>{valor}</dd></div>)}</dl>
+      <p class="porque__enlaces"><a href={p.enlaces.pagina} target="_blank" rel="noopener">Página oficial del programa</a><a href={p.enlaces.pep} target="_blank" rel="noopener">Proyecto educativo del programa (PDF)</a></p>
+    </div>
+  </div>
+</section>

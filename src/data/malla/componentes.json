@@ -1,0 +1,114 @@
+{
+  "componentes": [
+    {
+      "id": "fundamentacion",
+      "nombre": "Fundamentación"
+    },
+    {
+      "id": "disciplinar",
+      "nombre": "Disciplinar o profesional"
+    },
+    {
+      "id": "libre",
+      "nombre": "Libre elección"
+    }
+  ],
+  "agrupaciones": [
+    {
+      "id": "matematicas",
+      "componente": "fundamentacion",
+      "nombre": "Matemáticas, Probabilidad y Estadística",
+      "exigidos": 31,
+      "obligatorios": 31,
+      "optativos": 0
+    },
+    {
+      "id": "fisica",
+      "componente": "fundamentacion",
+      "nombre": "Física",
+      "exigidos": 8,
+      "obligatorios": 8,
+      "optativos": 0
+    },
+    {
+      "id": "informatica",
+      "componente": "fundamentacion",
+      "nombre": "Herramientas Informáticas y Sistemas de Información",
+      "exigidos": 6,
+      "obligatorios": 6,
+      "optativos": 0
+    },
+    {
+      "id": "optativas-fundamentacion",
+      "componente": "fundamentacion",
+      "nombre": "Optativas de Fundamentación",
+      "exigidos": 4,
+      "obligatorios": 0,
+      "optativos": 4
+    },
+    {
+      "id": "materiales",
+      "componente": "disciplinar",
+      "nombre": "Materiales y Procesos",
+      "exigidos": 9,
+      "obligatorios": 9,
+      "optativos": 0
+    },
+    {
+      "id": "economia",
+      "componente": "disciplinar",
+      "nombre": "Economía y Finanzas",
+      "exigidos": 10,
+      "obligatorios": 10,
+      "optativos": 0
+    },
+    {
+      "id": "administracion",
+      "componente": "disciplinar",
+      "nombre": "Administración y Gestión",
+      "exigidos": 14,
+      "obligatorios": 14,
+      "optativos": 0
+    },
+    {
+      "id": "produccion",
+      "componente": "disciplinar",
+      "nombre": "Producción y Operaciones",
+      "exigidos": 38,
+      "obligatorios": 32,
+      "optativos": 6
+    },
+    {
+      "id": "proyectos",
+      "componente": "disciplinar",
+      "nombre": "Proyectos en Ingeniería",
+      "exigidos": 10,
+      "obligatorios": 10,
+      "optativos": 0
+    },
+    {
+      "id": "optativas-disciplinares",
+      "componente": "disciplinar",
+      "nombre": "Optativas Disciplinares",
+      "exigidos": 3,
+      "obligatorios": 0,
+      "optativos": 3
+    },
+    {
+      "id": "trabajo-grado",
+      "componente": "disciplinar",
+      "nombre": "Trabajo de Grado",
+      "exigidos": 6,
+      "obligatorios": 6,
+      "optativos": 0
+    },
+    {
+      "id": "libre",
+      "componente": "libre",
+      "nombre": "Libre elección",
+      "exigidos": 35,
+      "obligatorios": 0,
+      "optativos": 35
+    }
+  ]
+}

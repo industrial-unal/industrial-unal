@@ -1,0 +1,18 @@
+---
+// La entrada: el nombre, una frase y los estudiantes. La foto se abre al bajar.
+import '../styles/portada.css';
+import Foto from './Foto.astro';
+import { SITIO } from '../data/sitio.js';
+const { programa: p } = SITIO;
+const DATOS = [['Duración', `${p.semestres} semestres`], ['Plan', `${p.creditos} créditos`], ['Título', p.titulo]];
+---
+<section class="portada" id="portada">
+  <div class="ancho">
+    <h1 class="portada__t">{p.nombre}</h1>
+    <p class="portada__p">Mejora la producción, la logística y los servicios para hacer más con menos. Se estudia en la Facultad de Minas, UNAL Medellín.</p>
+  </div>
+  <div class="portada__f">
+    <Foto nombre="portada" primera />
+    <dl class="ficha vidrio">{DATOS.map(([que, valor]) => <div><dt>{que}</dt><dd>{valor}</dd></div>)}</dl>
+  </div>
+</section>

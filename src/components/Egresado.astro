@@ -1,0 +1,59 @@
+---
+// Perfil del egresado: una tarjeta con las siete áreas que publica la Facultad. Los casos son ejemplos; las materias, de la malla.
+import '../styles/perfil.css';
+import Icono from './Icono.astro';
+const AREAS = [
+  { nombre: 'Relaciones industriales', corto: 'Relaciones', icono: 'handshake', materias: ['Derecho Laboral', 'Gestión del Talento Humano', 'Sistemas de Compensación'],
+    texto: 'La relación entre empresa y trabajadores: contratación, salud ocupacional, productividad y costeo del trabajo.',
+    caso: 'en el turno de noche renuncia mucha gente. Revisas condiciones, contratos y costos antes de proponer cambios.' },
+  { nombre: 'Diseño industrial', corto: 'Diseño', icono: 'pencil-ruler', materias: ['Diseño de Plantas', 'Procesos de Manufactura I', 'Ergonomía'],
+    texto: 'Creas o rediseñas productos y procesos: distribución en planta, estrategia de operaciones, mercadeo y logística.',
+    caso: 'una planta no da abasto. Reorganizas los puestos para que el material recorra menos camino.' },
+  { nombre: 'Ingeniería de producción', corto: 'Producción', icono: 'timer', materias: ['Ingeniería de Producción', 'Administración de la Producción', 'Control Estadístico de la Calidad'],
+    texto: 'Métodos de trabajo, tiempos y movimientos, sistemas productivos, programación de la producción y calidad.',
+    caso: 'los pedidos salen tarde. Mides cada paso, encuentras el cuello de botella y vuelves a programar.' },
+  { nombre: 'Logística', corto: 'Logística', icono: 'truck', materias: ['Sistemas Logísticos', 'Investigación de Operaciones I', 'Gestión de Distribución'],
+    texto: 'Inventarios, bodegas y cadena de suministro, desde el proveedor hasta el cliente, incluidos los Incoterms.',
+    caso: 'una tienda se queda sin producto. Defines cuánto pedir, cuándo y desde qué bodega despachar.' },
+  { nombre: 'Investigación de operaciones', corto: 'Operaciones', icono: 'network', materias: ['Investigación de Operaciones I', 'Investigación de Operaciones II', 'Simulación de Sistemas'],
+    texto: 'Modelos para asignar recursos, pronosticar la demanda, manejar colas y decidir cuándo y cuánto pedir.',
+    caso: 'hay filas en la atención. Simulas cómo llega la gente y decides cuántos puntos abrir a cada hora.' },
+  { nombre: 'Seguridad industrial', corto: 'Seguridad', icono: 'shield-check', materias: ['Higiene y Seguridad Industrial', 'Ergonomía'],
+    texto: 'Identificas riesgos, haces mapas de riesgo y cuidas la salud de quienes trabajan en la operación.',
+    caso: 'llega una máquina nueva. Antes de encenderla, ubicas qué puede salir mal y cómo proteger a quien la opera.' },
+  { nombre: 'Gerencia y evaluación de proyectos', corto: 'Proyectos', icono: 'target', materias: ['Fundamentos de Proyectos en Ingeniería', 'Estructuración y Evaluación de Proyectos de Ingeniería', 'Administración Financiera'],
+    texto: 'Estructuras un proyecto, calculas la inversión, buscas la financiación y evalúas si vale la pena.',
+    caso: 'alguien quiere abrir una segunda sede. Calculas la inversión, los riesgos y si el proyecto se paga.' },
+];
+---
+<section class="sec egresado" id="egresado">
+  <div class="ancho">
+    <div class="sec__cab"><h2 class="h" data-rv>Perfil del egresado</h2><p>Sales con un enfoque sistémico de mejoramiento continuo: miras la organización completa antes de cambiar una parte. Toca un área y mira qué harías en ella.</p></div>
+    <div class="perfil" data-perfil>
+      <div class="perfil__pestanas" role="tablist" aria-label="Áreas de desempeño" hidden>
+        {AREAS.map((a, i) => <button type="button" role="tab" class="perfil__tab" id={`tab-${i}`} aria-controls={`area-${i}`} aria-selected={String(i === 0)} tabindex={i ? -1 : 0}><Icono nombre={a.icono} />{a.corto}</button>)}
+      </div>
+      <div class="perfil__paneles">
+        {AREAS.map((a, i) => (
+          <article class:list={['area', { 'area--activa': i === 0 }]} data-area id={`area-${i}`} role="tabpanel" aria-labelledby={`tab-${i}`}>
+            <span class="area__i" data-entra><Icono nombre={a.icono} px={32} /></span>
+            <h3 class="sub" data-entra>{a.nombre}</h3>
+            <p data-entra>{a.texto}</p>
+            <p class="area__caso" data-entra data-caso><b>Por ejemplo:</b> {a.caso}</p>
+            <div class="area__m" data-entra data-materias>
+              <p>Materias que te preparan</p>
+              <ul>{a.materias.map((m) => <li>{m}</li>)}</ul>
+            </div>
+          </article>
+        ))}
+      </div>
+      <div class="perfil__pasos" hidden>
+        <button type="button" class="perfil__paso" data-paso="-1"><Icono nombre="arrow-left" /><span class="solo-lector">Área anterior</span></button>
+        <span class="perfil__barra" aria-hidden="true"><i></i></span>
+        <span class="perfil__cuenta" data-cuenta>1 de {AREAS.length}</span>
+        <button type="button" class="perfil__paso" data-paso="1"><Icono nombre="arrow-right" /><span class="solo-lector">Área siguiente</span></button>
+      </div>
+    </div>
+  </div>
+</section>
+<script>import '../scripts/perfil.js';</script>

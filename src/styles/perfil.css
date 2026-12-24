@@ -1,0 +1,188 @@
+/* Tarjeta del perfil del egresado */
+.egresado {
+  background: var(--blanco);
+}
+.perfil {
+  display: grid;
+  gap: var(--e4);
+  margin-top: var(--e6);
+  padding: var(--e4);
+  border-radius: var(--r3);
+  background: var(--violeta-claro);
+}
+.perfil__pestanas {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--e1);
+}
+.perfil__tab {
+  display: flex;
+  align-items: center;
+  gap: var(--e3);
+  min-height: 48px;
+  padding: 0 var(--e4);
+  border-radius: var(--r2);
+  font-weight: 600;
+  white-space: nowrap;
+  transition:
+    transform var(--d1) var(--sal),
+    background-color var(--d2) ease;
+}
+.perfil__tab:active,
+.perfil__paso:active {
+  transform: scale(0.97);
+}
+.perfil__tab[aria-selected='true'] {
+  background: var(--blanco);
+  color: var(--morado);
+  box-shadow: 0 10px 24px -16px color-mix(in srgb, var(--noche) 70%, transparent);
+}
+.perfil__paneles {
+  display: grid;
+  gap: var(--e3);
+  touch-action: pan-y;
+}
+.area {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: var(--e3);
+  padding: var(--e6);
+  border-radius: var(--r3);
+  background:
+    radial-gradient(80% 90% at 100% 0%, color-mix(in srgb, var(--violeta) 75%, transparent), transparent 70%),
+    var(--noche);
+  color: var(--blanco);
+}
+.area__i {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: var(--r2);
+  background: var(--amarillo);
+  color: var(--noche);
+}
+.area > p {
+  max-width: 40em;
+  font-size: var(--t4);
+  line-height: 1.45;
+}
+.area > .area__caso {
+  padding: var(--e4) var(--e5);
+  border-radius: var(--r2);
+  background: color-mix(in srgb, var(--blanco) 12%, transparent);
+  font-size: var(--t3);
+}
+.area__m p {
+  font-weight: 600;
+  font-size: var(--t2);
+  color: var(--lila);
+}
+.area__m ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e2);
+  margin-top: var(--e2);
+}
+.area__m li {
+  padding: var(--e1) var(--e3);
+  border: 1px solid color-mix(in srgb, var(--blanco) 35%, transparent);
+  border-radius: var(--r-pildora);
+  font-size: var(--t2);
+}
+.perfil__pasos {
+  display: flex;
+  align-items: center;
+  gap: var(--e4);
+}
+.perfil__paso {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--blanco);
+  transition: transform var(--d1) var(--sal);
+}
+.perfil__barra {
+  flex: 1;
+  height: 4px;
+  overflow: clip;
+  border-radius: var(--r-pildora);
+  background: var(--blanco);
+}
+.perfil__barra i {
+  display: block;
+  height: 100%;
+  background: var(--violeta);
+  transform-origin: left;
+  transition: transform var(--d3) var(--mov);
+}
+.perfil__cuenta {
+  font-weight: 600;
+  font-size: var(--t2);
+}
+/* Con JavaScript las áreas se apilan en el mismo sitio: la tarjeta no cambia de alto */
+.perfil--vivo {
+  grid-template-columns: auto minmax(0, 1fr);
+}
+.perfil--vivo .perfil__pestanas {
+  grid-row: span 2;
+}
+.perfil--vivo .area {
+  grid-area: 1 / 1;
+  visibility: hidden;
+}
+.perfil--vivo .area--activa {
+  visibility: visible;
+}
+@media (hover: hover) and (pointer: fine) {
+  .perfil__tab:not([aria-selected='true']):hover {
+    background: color-mix(in srgb, var(--blanco) 60%, transparent);
+  }
+}
+@media (max-width: 899px) {
+  .perfil {
+    gap: var(--e3);
+    padding: var(--e3);
+  }
+  .perfil--vivo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .perfil--vivo .perfil__pestanas {
+    grid-row: auto;
+  }
+  .perfil__pestanas {
+    flex-direction: row;
+    justify-content: flex-start;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .perfil__tab {
+    flex: none;
+  }
+  .area {
+    gap: var(--e2);
+    padding: var(--e4);
+  }
+  .area__i {
+    display: none;
+  }
+  .area h3 {
+    font-size: var(--t4);
+  }
+  .area > p,
+  .area > .area__caso {
+    font-size: var(--t2);
+  }
+  .area > .area__caso {
+    padding: var(--e3);
+  }
+  .area__m li {
+    padding: var(--e1) var(--e2);
+    font-size: var(--t1);
+  }
+}

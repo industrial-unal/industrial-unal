@@ -1,0 +1,103 @@
+.portada {
+  padding: calc(var(--e10) - var(--e4)) 0 var(--e6);
+  text-align: center;
+  background: var(--blanco);
+}
+.portada__t {
+  font-family: var(--f-titulo);
+  font-weight: 800;
+  font-size: var(--t9);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+.portada__p {
+  max-width: 34em;
+  margin: var(--e4) auto 0;
+  font-size: var(--t4);
+  line-height: 1.45;
+  color: var(--gris);
+  text-wrap: balance;
+}
+.portada__f {
+  position: relative;
+  width: min(1400px, 100% - 32px);
+  margin: var(--e6) auto 0;
+}
+.portada__f img {
+  display: block;
+  width: 100%;
+  height: clamp(360px, 76vh, 720px);
+  object-fit: cover;
+  border-radius: var(--r3);
+}
+.ficha {
+  position: absolute;
+  bottom: var(--e4);
+  left: 50%;
+  translate: -50% 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--e3) var(--e7);
+  width: max-content;
+  max-width: calc(100% - 32px);
+  margin: 0;
+  padding: var(--e4) var(--e6);
+  border-radius: var(--r3);
+}
+.ficha div {
+  display: flex;
+  flex-direction: column-reverse;
+}
+.ficha dt {
+  font-size: var(--t1);
+  color: var(--carbon);
+}
+.ficha dd {
+  margin: 0;
+  font-family: var(--f-titulo);
+  font-weight: 800;
+  font-size: var(--t5);
+  line-height: 1.2;
+}
+
+@media (max-width: 600px) {
+  .portada {
+    padding-top: var(--e9);
+  }
+  .portada__f img {
+    height: 420px;
+  }
+  .ficha {
+    position: static;
+    translate: none;
+    width: auto;
+    max-width: none;
+    margin-top: var(--e3);
+    gap: var(--e2) var(--e5);
+    padding: var(--e3) var(--e4);
+  }
+  .ficha dd {
+    font-size: var(--t3);
+  }
+}
+/* La foto crece mientras entra: solo transform, y solo si se quiere movimiento */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .portada__f img {
+      animation: abre linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 45%;
+    }
+  }
+}
+@keyframes abre {
+  from {
+    transform: scale(0.88);
+  }
+  to {
+    transform: scale(1);
+  }
+}

@@ -1,0 +1,51 @@
+---
+import '../styles/inicio.css';
+import Base from '../layouts/Base.astro';
+import Egresado from '../components/Egresado.astro';
+import Frentes from '../components/Frentes.astro';
+import Grupos from '../components/Grupos.astro';
+import Icono from '../components/Icono.astro';
+import Porque from '../components/Porque.astro';
+import Portada from '../components/Portada.astro';
+import Vida from '../components/Vida.astro';
+import { SITIO } from '../data/sitio.js';
+
+const { autor } = SITIO;
+---
+<Base titulo="Ingeniería Industrial UNAL Medellín · Malla y avance" pagina="inicio"
+  descripcion="Ingeniería Industrial en la UNAL Medellín: perfil del egresado, malla de 174 créditos, avance de carrera, grupos estudiantiles y convenios.">
+  <main>
+    <Portada />
+    <Frentes />
+    <Egresado />
+    <Porque />
+
+    <Vida />
+
+    <Grupos />
+
+    <section class="sec app" id="app">
+      <div class="ancho app__in">
+        <div>
+          <h2 class="sub">Llévala en el celular</h2>
+          <p>Instálala en el celular o el computador. Lo que ya viste funciona sin internet.</p>
+        </div>
+        <button type="button" class="boton" data-instalar><Icono nombre="download" />Instalar gratis</button>
+      </div>
+    </section>
+
+    <section class="sec contacto" id="contacto">
+      <div class="ancho">
+        <div class="contacto__in vidrio">
+          <h2 class="sub">¿Algo no cuadra? Escríbeme</h2>
+          <p>Soy {autor.nombre}, hice esta web y estoy dispuesto a ayudarte con dudas de la carrera o a corregir lo que veas mal.</p>
+          <ul class="canales">
+            <li><a class="canal" href={autor.instagram.url} target="_blank" rel="noopener"><Icono nombre="instagram" />{autor.instagram.cuenta}</a></li>
+            <li><a class="canal" href={`mailto:${autor.correo}`}><Icono nombre="mail" />{autor.correo}</a></li>
+            <li><a class="canal canal--wa" href={SITIO.whatsapp} target="_blank" rel="noopener"><Icono nombre="users" />Grupo de WhatsApp de la carrera</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+</Base>
